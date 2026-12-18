@@ -352,7 +352,7 @@ pub enum Error {
     /// A declared dependency would close a cycle in the dependency graph.
     CircularDependencyDetected = 79,
 
-    // --- Escrow (80-82, 86-87) ---
+    // --- Escrow (80-87) ---
     /// The ledger timestamp is at or past the escrow's deadline, so the
     /// beneficiary release path is closed and the funds are no longer
     /// releasable to the beneficiary.
@@ -363,6 +363,12 @@ pub enum Error {
     /// `withdraw`/`claim` paths report; the privileged early-release paths
     /// report [`Error::TimelockNotExpired`] instead.
     TimeLockActive = 81,
+    /// ESCROW_NOT_READY: the escrow contract is not ready for release (e.g. conditional release triggered prematurely).
+    EscrowNotReady = 84,
+    /// ESCROW_ALREADY_CLAIMED: the escrow has already been claimed/settled.
+    EscrowAlreadyClaimed = 85,
+    /// INVALID_RELEASE_CONDITION: the parameters or conditions for release are invalid.
+    InvalidReleaseCondition = 88,
     /// A milestone is still inside its dispute grace period, so settlement is
     /// not final and the release is held until the window closes.
     GraceActive = 82,
@@ -620,9 +626,12 @@ impl Error {
             Error::PrerequisiteNotMet => "PREREQUISITE_NOT_MET",
             Error::CircularDependencyDetected => "CIRCULAR_DEPENDENCY_DETECTED",
             Error::ProposalDefeated => "PROPOSAL_DEFEATED",
-            // --- Escrow (80-82, 86-87) ---
+            // --- Escrow (80-87) ---
             Error::EscrowExpired => "ESCROW_EXPIRED",
             Error::TimeLockActive => "TIME_LOCK_ACTIVE",
+            Error::EscrowNotReady => "ESCROW_NOT_READY",
+            Error::EscrowAlreadyClaimed => "ESCROW_ALREADY_CLAIMED",
+            Error::InvalidReleaseCondition => "INVALID_RELEASE_CONDITION",
             Error::GraceActive => "GRACE_ACTIVE",
             Error::EscrowNotExpired => "ESCROW_NOT_EXPIRED",
             Error::EscrowAlreadySettled => "ESCROW_ALREADY_SETTLED",
